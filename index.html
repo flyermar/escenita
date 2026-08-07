@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escenita — Práctica</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D4AF37',
+            'gold-dark': '#8B6914',
+            'gold-light': '#F0D060',
+            silver: '#C0C0C0',
+            dark: '#080808'
+          },
+          fontFamily: {
+            display: ['Open Sans', 'sans-serif'],
+            body: ['Open Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/scenecraft.css">
+</head>
+<body>
+  <script>
+    window.go = window.go || function go(id) {
+      document.querySelectorAll('.scr').forEach(screen => {
+        const shouldShow = screen.id === id;
+        screen.classList.toggle('on', shouldShow);
+        screen.hidden = !shouldShow;
+      });
+      window.scrollTo(0, 0);
+    };
+  </script>
+  <canvas id="pc" aria-hidden="true"></canvas>
+
+  <div id="s-home" class="scr on">
+    <div class="flex-1 flex flex-col items-center justify-center px-6 text-center">
+      <i class="fas fa-clapperboard text-gold text-4xl mb-6 opacity-50"></i>
+<h1 class="font-display text-6xl sm:text-7xl md:text-8xl font-black gs leading-tight mb-4">Escenita</h1>
+      <p class="font-body text-lg sm:text-xl text-gray-400 mb-2 max-w-lg mx-auto leading-relaxed">Práctica tus habilidades de actuación con las escenas más icónicas del cine.</p>
+      <p class="text-sm text-gray-600 mb-12">Detección de voz automática — habla y avanza.</p>
+      <button onclick="go('s-mov')" class="bg text-lg px-8 py-4"><i class="fas fa-play"></i> Comenzar a Actuar</button>
+      <p class="text-xs text-gray-700 mt-8">Requiere micrófono.</p>
+    </div>
+  </div>
+
+  <div id="s-mov" class="scr">
+    <div class="w-full max-w-6xl px-4 sm:px-6 py-10 sm:py-14">
+      <div class="flex items-center justify-between mb-10">
+        <div><h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Elige tu Escena</h2><p class="text-gray-500 mt-1">Selecciona una película para comenzar</p></div>
+        <button onclick="go('s-home')" class="bo text-sm"><i class="fas fa-arrow-left"></i> Volver</button>
+      </div>
+      <div id="mg" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </div>
+  </div>
+
+  <div id="s-info" class="scr">
+    <div class="w-full max-w-2xl px-5 py-10 sm:py-14" id="sic"></div>
+  </div>
+
+  <div id="s-act" class="scr">
+    <div class="w-full max-w-3xl px-4 sm:px-5 py-6 sm:py-8 flex-1 flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <button onclick="exitScene()" class="text-gray-500 hover:text-white transition" aria-label="Salir"><i class="fas fa-xmark text-xl"></i></button>
+          <div><p id="at" class="font-display text-lg font-bold text-white"></p><p id="al" class="text-xs text-gray-500"></p></div>
+        </div>
+        <div class="flex items-center gap-4">
+          <span id="lc2" class="text-xs text-gray-600 font-mono"></span>
+        </div>
+      </div>
+      <div class="pt mb-6"><div id="ap" class="pf" style="width:0%"></div></div>
+      <div class="flex-1 flex flex-col items-center justify-center gap-5">
+        <div class="flex items-center gap-4 ft">
+          <div class="text-right"><p id="ta" class="text-xs font-bold uppercase tracking-widest"></p><p id="tc" class="font-display text-xl font-bold"></p></div>
+          <div class="dots" id="dots"><span></span><span></span><span></span></div>
+        </div>
+        <div id="lcard" class="lc a1 text-center">
+          <div class="fl"></div>
+          <div class="mb-3"><span id="le" class="et a1"></span></div>
+          <div class="mt-4 w-full">
+            <div class="grid grid-cols-2 gap-4 ctx-grid">
+              <div>
+                <div id="actorLeftName" class="text-sm font-semibold text-gold mb-2"></div>
+                <div id="listA1" class="space-y-2 text-left"></div>
+              </div>
+              <div>
+                <div id="actorRightName" class="text-sm font-semibold text-silver mb-2 text-right"></div>
+                <div id="listA2" class="space-y-2 text-right"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="w-full max-w-xs">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span id="sl" class="text-gray-500"><i class="fas fa-ear-listen mr-1"></i>Escuchando...</span>
+            <span id="sp" class="text-gray-600 font-mono"></span>
+          </div>
+          <div class="h-1 bg-white/5 rounded overflow-hidden"><div id="sb" class="h-full rounded transition-all duration-200" style="width:0%;background:rgba(255,255,255,.15)"></div></div>
+        </div>
+        <p id="reason" class="text-xs text-red-400 italic mt-2 min-h-[1rem]"></p>
+        <div id="vv" class="flex items-end gap-[3px] h-8 opacity-50"></div>
+        <div class="flex gap-5 mt-2">
+          <button onclick="retryL()" class="text-xs text-gray-600 hover:text-gray-400 transition cursor-pointer bg-transparent border-none font-body"><i class="fas fa-redo mr-1"></i>Reintentar</button>
+          <button onclick="skipL()" class="text-xs text-gray-600 hover:text-gray-400 transition cursor-pointer bg-transparent border-none font-body"><i class="fas fa-forward mr-1"></i>Saltar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-res" class="scr">
+    <div class="w-full max-w-3xl px-5 py-10 sm:py-14" id="rc"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/js/scenecraft.js"></script>
+</body>
+</html>
